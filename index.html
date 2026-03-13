@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafetín Central - UCV</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <img src="imagenes/logo-ucv.png" alt="Logo UCV" class="header-logo">
+            <div class="header-title">
+                <h1>Cafetín Central - UCV</h1>
+                <p class="header-credit">web by jackson torres</p>
+            </div>
+        </div>
+        <div class="user-info" id="userInfo">
+            <span id="userDisplay"></span>
+            <button onclick="logout()">Salir</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- LOGIN -->
+        <section id="loginSection" class="section active">
+            <div class="login-container">
+                <h2>Ingresa a tu cuenta</h2>
+                <form onsubmit="login(event)">
+                    <input type="text" id="usuario" placeholder="Usuario" required>
+                    <input type="password" id="contraseña" placeholder="Contraseña" required>
+                    <button type="submit" style="width: 100%;">INGRESAR</button>
+                </form>
+
+                <div class="demo-users">
+                    <h3>Usuarios de Prueba:</h3>
+                    <p>👤 <strong>ClienteUCV</strong> / Central_123</p>
+                    <p>🛒 <strong>caja_01</strong> / Cajero#123</p>
+                    <p>⚙️ <strong>adminRoot</strong> / cafetinAdmin</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLIENT -->
+        <section id="clientSection" class="section">
+            <h2>Catálogo de Productos</h2>
+            <div class="grid" id="clientProducts"></div>
+
+            <h2 style="margin-top: 30px;">Mi Carrito</h2>
+            <div id="clientCart"></div>
+
+            <h2 style="margin-top: 30px;">Mis Compras</h2>
+            <div id="clientHistory"></div>
+
+            <h2 style="margin-top: 30px;">Puntos de Lealtad</h2>
+            <div id="clientPoints"></div>
+        </section>
+
+        <!-- CASHIER -->
+        <section id="cajaSection" class="section">
+            <h2>Punto de Venta</h2>
+            <div class="two-columns">
+                <div>
+                    <h3>Productos</h3>
+                    <div class="grid" id="cajaProducts"></div>
+                </div>
+                <div>
+                    <h3>Venta en Curso</h3>
+                    <div id="cajaSale"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN -->
+        <section id="adminSection" class="section">
+            <h2>Administración</h2>
+            <div class="two-columns">
+                <div>
+                    <h3>Agregar Producto</h3>
+                    <form onsubmit="addProduct(event)">
+                        <input type="text" id="adminName" placeholder="Nombre" required>
+                        <input type="number" id="adminPrice" placeholder="Precio" step="0.01" required>
+                        <button type="submit" style="width: 100%;">Agregar</button>
+                    </form>
+                </div>
+                <div>
+                    <h3>Editar Productos</h3>
+                    <div id="adminProducts"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
